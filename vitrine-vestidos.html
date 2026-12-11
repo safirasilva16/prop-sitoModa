@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vitrine de Vestidos - Moda com Propósito</title>
+  <link rel="stylesheet" href="../Css/Style.css">
+<body>
+
+  <!-- Cabeçalho -->
+  <header>
+    <a href="index.html" class="logo-area">
+      <img src="Moda.png" alt="Logo Moda com Propósito">
+      <span>Moda com Propósito</span>
+    </a>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="Looks.html">Looks</a></li>
+        <li><a href="Curadoria.html" class="ativo">Curadoria</a></li>
+        <li><a href="MulherVirtuosa.html">Mulher Virtuosa</a></li>
+        <li><a href="Apoio.html">Apoio</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Título da Vitrine -->
+  <section class="topo-vitrine">
+    <a href="Curadoria.html" class="btn-voltar">← Voltar para Curadoria de Preços</a>
+    <h1>Vitrine: Vestidos Midi</h1>
+    <p>Inspirações selecionadas que unem modéstia, conforto e sofisticação. Explore os modelos, veja dicas de combinação e salve seus favoritos como referência.</p>
+  </section>
+
+  <!-- Grade de Produtos -->
+  <main class="vitrine-grid">
+
+    <!-- Item 1 -->
+    <article class="produto-card">
+      <div class="produto-img-box">
+        <img src="vestidos.png" alt="Vestido Midi Fluido">
+        <button class="btn-favorito" onclick="alternarFavorito(this, 'vestido1')" title="Salvar referência">🤍</button>
+      </div>
+      <div class="produto-info">
+        <span class="tag-ocasiao">Cultos & Eventos</span>
+        <h3>Vestido Midi Godê Clássico</h3>
+        <p>Modelagem acinturada com caimento leve que valoriza a silhueta com discrição e elegância.</p>
+        <div class="preco-referencia">Faixa de preço: R$ 110,00 – R$ 135,00</div>
+        <button class="btn-detalhes" onclick="abrirModal(
+          'Vestido Midi Godê Clássico',
+          'Tecido leve (viscose ou crepe) com forro interno e comprimento abaixo do joelho.',
+          'Combine com scarpin nude ou sandália de tiras finas. Acessórios delicados em dourado elevam o visual para eventos especiais.'
+        )">Ver dicas de estilo</button>
+      </div>
+    </article>
+
+    <!-- Item 2 -->
+    <article class="produto-card">
+      <div class="produto-img-box">
+        <img src="vestidos.png" alt="Vestido Midi Canelado">
+        <button class="btn-favorito" onclick="alternarFavorito(this, 'vestido2')" title="Salvar referência">🤍</button>
+      </div>
+      <div class="produto-info">
+        <span class="tag-ocasiao">Dia a Dia & Trabalho</span>
+        <h3>Vestido Midi Reto com Manga</h3>
+        <p>Confortável e prático, ideal para manter a postura elegante na rotina sem abrir mão do bem-estar.</p>
+        <div class="preco-referencia">Faixa de preço: R$ 95,00 – R$ 120,00</div>
+        <button class="btn-detalhes" onclick="abrirModal(
+          'Vestido Midi Reto com Manga',
+          'Malha estruturada de alta durabilidade que não marca o corpo e oferece liberdade de movimento.',
+          'Funciona perfeitamente com sapatilhas de bico fino, mules ou sobreposto com um blazer neutro.'
+        )">Ver dicas de estilo</button>
+      </div>
+    </article>
+
+    <!-- Item 3 -->
+    <article class="produto-card">
+      <div class="produto-img-box">
+        <img src="vestidos.png" alt="Vestido Chemise">
+        <button class="btn-favorito" onclick="alternarFavorito(this, 'vestido3')" title="Salvar referência">🤍</button>
+      </div>
+      <div class="produto-info">
+        <span class="tag-ocasiao">Versátil & Atemporal</span>
+        <h3>Vestido Chemise com Cinto</h3>
+        <p>Inspirado na alfaiataria clássica, traz botões frontais e gola estruturada para um visual refinado.</p>
+        <div class="preco-referencia">Faixa de preço: R$ 120,00 – R$ 150,00</div>
+        <button class="btn-detalhes" onclick="abrirModal(
+          'Vestido Chemise com Cinto',
+          'Tecido tricoline ou linho misto, respirável e com excelente acabamento.',
+          'Use com o cinto do próprio tecido para marcar a cintura ou troque por um cinto fino de couro para variar o estilo.'
+        )">Ver dicas de estilo</button>
+      </div>
+    </article>
+
