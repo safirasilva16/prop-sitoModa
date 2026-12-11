@@ -567,3 +567,209 @@ footer{
 .fechar:hover {
     color: #e5b6c7;
 }
+/* =========================================
+   ESTILOS DA VITRINE (CURADORIA)
+   ========================================= */
+.topo-vitrine {
+    max-width: 1200px;
+    margin: 40px auto 10px;
+    padding: 0 20px;
+}
+
+.btn-voltar {
+    display: inline-block;
+    text-decoration: none;
+    color: #8a6072;
+    font-weight: 500;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    transition: transform 0.2s, color 0.3s;
+}
+
+.btn-voltar:hover {
+    transform: translateX(-4px);
+    color: #c48b9f;
+}
+
+.topo-vitrine h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 600;
+    color: #7d5163;
+    margin-bottom: 10px;
+}
+
+.topo-vitrine p {
+    color: #666;
+    max-width: 700px;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.vitrine-grid {
+    max-width: 1200px;
+    margin: 35px auto 60px;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 30px;
+}
+
+.produto-card {
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.4s ease;
+}
+
+.produto-card:hover {
+    transform: translateY(-8px);
+}
+
+.produto-img-box {
+    position: relative;
+    width: 100%;
+    height: 330px;
+    background-color: #fff0f5;
+}
+
+.produto-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.btn-favorito {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid #f4dce4;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    transition: transform 0.2s;
+}
+
+.btn-favorito:hover {
+    transform: scale(1.1);
+}
+
+.produto-info {
+    padding: 22px 20px 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    text-align: center;
+}
+
+.tag-ocasiao {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #c48b9f;
+    font-weight: 500;
+    margin-bottom: 6px;
+}
+
+.produto-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: #7d5163;
+    margin-bottom: 8px;
+}
+
+.produto-info p {
+    font-size: 0.88rem;
+    color: #666;
+    line-height: 1.6;
+    flex-grow: 1;
+}
+
+.preco-referencia {
+    font-weight: 500;
+    color: #7d5163;
+    font-size: 0.95rem;
+    margin: 15px 0;
+    padding-top: 12px;
+    border-top: 1px solid #f4dce4;
+}
+
+.btn-detalhes {
+    width: 100%;
+    padding: 11px;
+    background: transparent;
+    color: #8a6072;
+    border: 1px solid #c79ab2;
+    border-radius: 25px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.btn-detalhes:hover {
+    background: #c79ab2;
+    color: white;
+}
+
+/* Modal de Dicas */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(125, 81, 99, 0.45);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 1000;
+}
+
+.modal-conteudo {
+    background: white;
+    max-width: 500px;
+    width: 100%;
+    border-radius: 20px;
+    padding: 30px;
+    position: relative;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.modal-conteudo h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    color: #7d5163;
+    margin-bottom: 12px;
+}
+
+.fechar-modal {
+    position: absolute;
+    top: 18px; right: 22px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #8a6072;
+    border: none;
+    background: none;
+}
+
+.modal-dica-box {
+    background: #fff9fb;
+    padding: 15px;
+    border-left: 4px solid #c48b9f;
+    margin: 15px 0;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
