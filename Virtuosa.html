@@ -5,32 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mulher Virtuosa</title>
     <link rel="stylesheet" href="Style.css">
+    <link rel="stylesheet" href="Virtuosa-extra.css">
 </head>
+
+<body>
 
 <div id="imagemZoom" class="imagem-zoom" onclick="fecharImagem()">
     <span class="fechar">&times;</span>
     <img id="imagemAmpliada" src="" alt="">
 </div>
 
-<script>
-function abrirImagem(imagem) {
-    document.getElementById("imagemAmpliada").src = imagem.src;
-    document.getElementById("imagemZoom").style.display = "flex";
-}
-
-function fecharImagem() {
-    document.getElementById("imagemZoom").style.display = "none";
-}
-</script>
-
-<body>
-
 <header>
-       <div class="logo">
-    <img src="Moda.png" alt="Logo Moda com Propósito"
-    onclick="abrirImagem(this)">
-    <span>Moda com Propósito</span>
-</div>
+    <div class="logo">
+        <img src="Moda.png" alt="Logo Moda com Propósito" onclick="abrirImagem(this)">
+        <span>Moda com Propósito</span>
+    </div>
 
     <nav>
         <ul>
@@ -46,7 +35,6 @@ function fecharImagem() {
 
 <section class="sobre">
     <h2>Espaço da Mulher Virtuosa</h2>
-
     <p>
         A verdadeira elegância nasce do caráter, da sabedoria e do respeito.
         Aqui você encontrará conteúdos sobre autoestima, etiqueta e
@@ -54,32 +42,147 @@ function fecharImagem() {
     </p>
 </section>
 
-<section class="destaques">
+<!-- Textos: Autoestima, Etiqueta e Inteligência Emocional -->
+<section class="secao-virtuosa" id="textos">
+    <h2>Textos para refletir</h2>
+    <p class="intro">Três temas para cuidar de dentro para fora.</p>
 
-    <div class="card">
-        <img src="" alt="">
-        <h3>Autoestima</h3>
+    <div class="texto-bloco" id="autoestima">
+        <img class="capa" src="vestidos.png" alt="Mulher sorrindo com confiança" loading="lazy" onerror="this.style.display='none'">
+            <h3>Autoestima</h3>
         <p>
-            Aprenda a reconhecer seu valor e desenvolver confiança em si mesma.
+            Autoestima é a forma como você enxerga o próprio valor. Ela não
+            depende de aprovação externa, e se fortalece com atitudes
+            pequenas e constantes: cumprir o que promete a si mesma,
+            reconhecer suas conquistas e falar consigo com o mesmo respeito
+            que teria com uma amiga.
         </p>
+        <ul>
+            <li>Anote três coisas que você fez bem no dia.</li>
+            <li>Substitua "eu não consigo" por "eu ainda estou aprendendo".</li>
+            <li>Evite se comparar com o que vê nas redes sociais.</li>
+        </ul>
     </div>
 
-    <div class="card">
-        <img src="" alt="">
-        <h3>Etiqueta</h3>
+    <div class="texto-bloco" id="etiqueta">
+        <img class="capa" src="imagens/etiqueta.jpg" alt="Mesa elegante posta para uma refeição" loading="lazy" onerror="this.style.display='none'">
+            <h3>Etiqueta</h3>
         <p>
-            Pequenos gestos de educação e respeito fazem toda a diferença.
+            Etiqueta é a arte de fazer as pessoas se sentirem bem ao seu
+            lado. Dizer "por favor" e "obrigada", chegar no horário, ouvir
+            sem interromper e respeitar o espaço do outro são gestos simples
+            que mostram educação e consideração.
         </p>
+        <ul>
+            <li>Mantenha o celular guardado durante refeições e conversas.</li>
+            <li>Cumprimente as pessoas ao entrar em um ambiente.</li>
+            <li>Avise com antecedência quando não puder comparecer a um compromisso.</li>
+        </ul>
     </div>
 
-    <div class="card">
-        <img src="" alt="">
-        <h3>Inteligência Emocional</h3>
+    <div class="texto-bloco" id="inteligencia-emocional">
+        <img class="capa" src="imagens/inteligencia-emocional.jpg" alt="Mulher respirando com calma e serenidade" loading="lazy" onerror="this.style.display='none'">
+            <h3>Inteligência Emocional Feminina</h3>
         <p>
-            Entenda suas emoções e fortaleça seus relacionamentos.
+            Inteligência emocional é perceber o que você sente, dar nome a
+            essa emoção e escolher como agir, em vez de reagir no impulso.
+            Isso melhora a forma como você se comunica, lida com conflitos e
+            constrói relacionamentos mais saudáveis.
         </p>
+        <ul>
+            <li>Respire fundo antes de responder em uma discussão.</li>
+            <li>Pergunte-se: "o que estou sentindo e por quê?"</li>
+            <li>Peça ajuda quando precisar. Isso também é força.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- Área de artigos -->
+<section class="secao-virtuosa" id="artigos">
+    <h2>Artigos</h2>
+    <p class="intro">Leituras mais longas sobre os temas do espaço.</p>
+
+    <div class="filtros" role="group" aria-label="Filtrar artigos por categoria">
+        <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button type="button" data-filtro="autoestima" aria-pressed="false">Autoestima</button>
+        <button type="button" data-filtro="etiqueta" aria-pressed="false">Etiqueta</button>
+        <button type="button" data-filtro="emocional" aria-pressed="false">Inteligência emocional</button>
+        <button type="button" data-filtro="moda" aria-pressed="false">Moda</button>
     </div>
 
+    <div class="lista-artigos">
+        <article class="artigo" data-categoria="autoestima">
+            <span class="categoria">Autoestima</span>
+            <h3>Como construir confiança em si mesma</h3>
+            <p>Hábitos diários que fortalecem a imagem que você tem de você, sem depender da opinião dos outros.</p>
+            <time datetime="2026-12-01">1 de dezembro de 2026</time>
+        </article>
+
+        <article class="artigo" data-categoria="etiqueta">
+            <span class="categoria">Etiqueta</span>
+            <h3>Boas maneiras à mesa e no trabalho</h3>
+            <p>O que observar em refeições, reuniões e mensagens para causar uma boa impressão com naturalidade.</p>
+            <time datetime="2026-12-05">5 de dezembro de 2026</time>
+        </article>
+
+        <article class="artigo" data-categoria="emocional">
+            <span class="categoria">Inteligência emocional</span>
+            <h3>Ansiedade e escolhas: como não decidir no impulso</h3>
+            <p>Passos simples para reconhecer suas emoções e responder com calma em situações difíceis.</p>
+            <time datetime="2026-12-08">8 de dezembro de 2026</time>
+        </article>
+
+        <article class="artigo" data-categoria="moda">
+            <span class="categoria">Moda</span>
+            <h3>Vestir-se com propósito</h3>
+            <p>Como montar looks que expressam quem você é, com conforto, modéstia e elegância.</p>
+            <time datetime="2026-12-12">12 de dezembro de 2026</time>
+        </article>
+    </div>
+</section>
+
+<!-- Dicas de moda -->
+<section class="secao-virtuosa" id="dicas-moda">
+    <h2>Dicas de moda</h2>
+    <div class="dicas">
+        <div class="texto-bloco">
+            <img class="capa" src="imagens/moda-pecas-base.jpg" alt="Peças-base: camisa clara, calça e blazer" loading="lazy" onerror="this.style.display='none'">
+            <h3>Escolha peças-base</h3>
+            <p>Invista em peças versáteis, como uma calça de alfaiataria, uma camisa clara e um blazer. Elas combinam com várias ocasiões.</p>
+        </div>
+        <div class="texto-bloco">
+            <img class="capa" src="imagens/moda-conforto.jpg" alt="Look confortável e elegante" loading="lazy" onerror="this.style.display='none'">
+            <h3>Conforto primeiro</h3>
+            <p>Uma roupa que veste bem e permite você se mover com liberdade transmite mais segurança do que uma peça da moda que incomoda.</p>
+        </div>
+        <div class="texto-bloco">
+            <img class="capa" src="imagens/moda-detalhes.jpg" alt="Acessórios discretos e roupa bem passada" loading="lazy" onerror="this.style.display='none'">
+            <h3>Cuide dos detalhes</h3>
+            <p>Roupas passadas, calçados limpos e acessórios discretos completam o visual e mostram cuidado consigo mesma.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Dicas de comportamento -->
+<section class="secao-virtuosa" id="dicas-comportamento">
+    <h2>Dicas de comportamento</h2>
+    <div class="dicas">
+        <div class="texto-bloco">
+            <img class="capa" src="imagens/comp-escutar.jpg" alt="Duas mulheres conversando com atenção" loading="lazy" onerror="this.style.display='none'">
+            <h3>Escute com atenção</h3>
+            <p>Olhe para quem fala e espere a pessoa terminar. Ouvir bem é uma das formas mais fortes de respeito.</p>
+        </div>
+        <div class="texto-bloco">
+            <img class="capa" src="imagens/comp-gentileza.jpg" alt="Mulher conversando com um sorriso" loading="lazy" onerror="this.style.display='none'">
+            <h3>Fale com gentileza</h3>
+            <p>Você pode discordar e ser firme sem levantar a voz ou ofender. Tom calmo e palavras claras resolvem mais.</p>
+        </div>
+        <div class="texto-bloco">
+            <img class="capa" src="imagens/comp-pontualidade.jpg" alt="Mulher olhando o relógio" loading="lazy" onerror="this.style.display='none'">
+            <h3>Seja pontual e honesta</h3>
+            <p>Cumprir horários e assumir erros constrói confiança e reputação ao longo do tempo.</p>
+        </div>
+    </div>
 </section>
 
 <footer class="footer">
@@ -90,19 +193,49 @@ function fecharImagem() {
         </p>
 
         <p class="devs">
-            Desenvolvido por:
+            Desenvolvido por: 
             Safira dos Santos • Luciele Jordânia • Letícia Sousa •
             Sarah Nascimento • Isa Dafne • Ester Emília
         </p>
 
         <div class="footer-info">
             <p><strong>Curso:</strong> Informática para Internet </p>
-            <p><strong>Disciplina:</strong> Projeto de Desenvolvimento de Sistemas</p>
             <p><strong>Escola:</strong> IFMA - Campus São José de Ribamar</p>
         </div>
 
     </div>
 </footer>
+
+<script>
+function abrirImagem(imagem) {
+    document.getElementById("imagemAmpliada").src = imagem.src;
+    document.getElementById("imagemZoom").style.display = "flex";
+}
+
+function fecharImagem() {
+    document.getElementById("imagemZoom").style.display = "none";
+}
+
+// Filtro da área de artigos
+var botoesFiltro = document.querySelectorAll(".filtros button");
+var artigos = document.querySelectorAll(".artigo");
+
+botoesFiltro.forEach(function (botao) {
+    botao.addEventListener("click", function () {
+        var filtro = botao.getAttribute("data-filtro");
+
+        botoesFiltro.forEach(function (b) {
+            b.setAttribute("aria-pressed", b === botao ? "true" : "false");
+        });
+
+        artigos.forEach(function (artigo) {
+            var mostrar = filtro === "todos" ||
+                          artigo.getAttribute("data-categoria") === filtro;
+            artigo.hidden = !mostrar;
+        });
+    });
+});
+</script>
 
 </body>
 </html>
