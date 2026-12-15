@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vitrine de Saias Plissadas - Moda com Propósito</title>
+  <style>
+    @import url('https://googleapis.com');
+
+    *{ margin:0; padding:0; box-sizing:border-box; }
+    body{ font-family:'Poppins',sans-serif; background:#fff9fb; color:#444; }
+
+    header{
+        display:flex; justify-content:space-between; align-items:center;
+        padding:20px 8%; background:white; box-shadow:0 2px 15px rgba(0,0,0,0.08);
+    }
+    .logo{
+        display: flex; align-items: center; gap: 12px;
+        font-family: 'Cormorant Garamond', serif; font-size: 2.5rem;
+        font-weight: 600; color: #c79ab2;
+    }
+    .logo img{ width: 150px; height: 150px; object-fit: contain; }
+    nav ul{ display:flex; list-style:none; gap:30px; }
+    nav a{ text-decoration:none; color:#555; font-weight:500; transition:0.3s; }
+    nav a:hover{ color:#c48b9f; }
+
+    footer{
+        background:#f4dce4; text-align:center; padding:25px;
+        margin-top:60px; color:#6d4b58;
+    }
+
+    @media(max-width:768px){
+        header{ flex-direction:column; gap:15px; }
+        nav ul{ flex-wrap:wrap; justify-content:center; }
+    }
+
+    /* ESTILOS DA VITRINE */
+    .topo-vitrine { max-width: 1200px; margin: 40px auto 10px; padding: 0 20px; }
+    .btn-voltar {
+        display: inline-block; text-decoration: none; color: #8a6072;
+        font-weight: 500; font-size: 0.9rem; margin-bottom: 15px; transition: 0.3s;
+    }
+    .btn-voltar:hover { transform: translateX(-4px); color: #c48b9f; }
+    .topo-vitrine h1 {
+        font-family: 'Cormorant Garamond', serif; font-size: 3rem;
+        font-weight: 600; color: #7d5163; margin-bottom: 10px;
+    }
+    .topo-vitrine p { color: #666; max-width: 700px; font-size: 0.95rem; line-height: 1.7; }
+
+    .vitrine-grid {
+        max-width: 1200px; margin: 35px auto 60px; padding: 0 20px;
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 30px;
+    }
+    .produto-card {
+        background: #ffffff; border-radius: 20px; overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08); display: flex;
+        flex-direction: column; transition: transform 0.4s ease;
+    }
+    .produto-card:hover { transform: translateY(-8px); }
+    .produto-img-box { width: 100%; height: 330px; background-color: #fff0f5; }
+    .produto-img-box img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .produto-info {
+        padding: 22px 20px 25px; display: flex; flex-direction: column;
+        flex-grow: 1; text-align: center;
+    }
+    .tag-ocasiao {
+        font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;
+        color: #c48b9f; font-weight: 500; margin-bottom: 6px;
+    }
+    .produto-info h3 {
+        font-family: 'Cormorant Garamond', serif; font-size: 1.7rem;
+        font-weight: 600; color: #7d5163; margin-bottom: 8px;
+    }
+    .produto-info p { font-size: 0.88rem; color: #666; line-height: 1.6; flex-grow: 1; }
+    .preco-referencia {
+        font-weight: 500; color: #7d5163; font-size: 0.95rem;
+        margin: 15px 0; padding-top: 12px; border-top: 1px solid #f4dce4;
+    }
+    .btn-detalhes {
+        display: inline-block; width: 100%; padding: 11px; background: transparent;
+        color: #8a6072; border: 1px solid #c79ab2; border-radius: 25px;
+        text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: 0.3s ease;
+    }
+    .btn-detalhes:hover { background: #c79ab2; color: white; }
+
+    /* MODAL COM CSS PURO (:target) */
+    .modal-css {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(125, 81, 99, 0.5); display: flex;
+        justify-content: center; align-items: center; padding: 20px;
+        opacity: 0; pointer-events: none; transition: opacity 0.3s ease; z-index: 1000;
+    }
+    .modal-css:target { opacity: 1; pointer-events: auto; }
+    .modal-conteudo {
+        background: white; max-width: 500px; width: 100%; border-radius: 20px;
+        padding: 30px; position: relative; box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+    .modal-conteudo h2 {
+        font-family: 'Cormorant Garamond', serif; font-size: 2rem;
+        color: #7d5163; margin-bottom: 12px;
+    }
+    .fechar-modal {
+        position: absolute; top: 18px; right: 22px; font-size: 1.6rem;
+        text-decoration: none; color: #8a6072; font-weight: bold;
+    }
+    .modal-dica-box {
+        background: #fff9fb; padding: 15px; border-left: 4px solid #c48b9f;
+        margin: 15px 0; border-radius: 6px; font-size: 0.9rem; line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="Moda.png" alt="Logo Moda com Propósito">
+      <span>Moda com Propósito</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="Looks.html">Looks</a></li>
+        <li><a href="Curadoria.html">Curadoria</a></li>
+        <li><a href="MulherVirtuosa.html">Mulher Virtuosa</a></li>
+        <li><a href="Apoio.html">Apoio</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="topo-vitrine">
+    <a href="Curadoria.html" class="btn-voltar">← Voltar para Curadoria de Preços</a>
+    <h1>Vitrine: Saias Plissadas</h1>
+    <p>Delicadeza, movimento e versatilidade. Modelos que transitam com facilidade entre o casual arrumado e ocasiões formais.</p>
+  </section>
+
+  <main class="vitrine-grid">
+
+    <article class="produto-card">
+      <div class="produto-img-box"><img src="saias.png" alt="Saia Plissada Midi Clássica"></div>
+      <div class="produto-info">
+        <span class="tag-ocasiao">Clássica & Feminina</span>
+        <h3>Saia Plissada Midi Clássica</h3>
+        <p>Pregas finas e uniformes com cintura alta que valorizam a proporção do corpo com leveza.</p>
+        <div class="preco-referencia">Faixa de preço: R$ 85,00 – R$ 110,00</div>
+        <a href="#dica1" class="btn-detalhes">Ver dicas de estilo</a>
+      </div>
+    </article>
+
+    <article class="produto-card">
+      <div class="produto-img-box"><img src="saias.png" alt="Saia Plissada Acetinada"></div>
+      <div class="produto-info">
+        <span class="tag-ocasiao">Eventos & Celebrações</span>
+        <h3>Saia Plissada Toque Acetinado</h3>
+        <p>Brilho discreto que traz sofisticação imediata para jantares, cultos festivos e recepções.</p>
+        <div class="preco-referencia">Faixa de preço: R$ 95,00 – R$ 120,00</div>
+        <a href="#dica2" class="btn-detalhes">Ver dicas de estilo</a>
+      </div>
+    </article>
+
+    <article class="produto-card">
+      <div class="produto-img-box"><img src="saias.png" alt="Saia Plissada Casual"></div>
+      <div class="produto-info">
+        <span class="tag-ocasiao">Dia a Dia & Conforto</span>
+        <h3>Saia Plissada Cós Elástico</h3>
+        <p>Prática para vestir e extremamente confortável para longas jornadas fora de casa.</p>
+        <div class="preco-referencia">Faixa de preço: R$ 75,00 – R$ 95,00</div>
+        <a href="#dica3" class="btn-detalhes">Ver dicas de estilo</a>
+      </div>
+    </article>
+
+    <article class="produto-card">
+      <div class="produto-img-box"><img src="saias.png" alt="Saia Longuete Plissada"></div>
+      <div class="produto-info">
+        <span class="tag-ocasiao">Elegância Atemporal</span>
+        <h3>Saia Longuete Pregas Largas</h3>
+        <p>Comprimento alongado com pregas mais estruturadas para um caimento imponente e moderno.</p>
+        <div class="preco-referencia">Faixa de preço: R$ 90,00 – R$ 115,00</div>
+        <a href="#dica4" class="btn-detalhes">Ver dicas de estilo</a>
+      </div>
+    </article>
+
+  </main>
+
+  <div id="dica1" class="modal-css">
+    <div class="modal-conteudo">
+      <a href="#fechar" class="fechar-modal">&times;</a>
+      <h2>Saia Plissada Midi Clássica</h2>
+      <p><strong>Tecido sugerido:</strong> Crepe leve com forro interno na altura do joelho.</p>
+      <div class="modal-dica-box">
+        <strong>Dica da Curadoria:</strong> Combine com blusas mais ajustadas por dentro do cós para equilibrar o volume das pregas.
+      </div>
+    </div>
+  </div>
+
+  <div id="dica2" class="modal-css">
+    <div class="modal-conteudo">
+      <a href="#fechar" class="fechar-modal">&times;</a>
+      <h2>Saia Plissada Toque Acetinado</h2>
+      <p><strong>Tecido sugerido:</strong> Cetim fosco encorpado (não marca e tem caimento fluido).</p>
+      <div class="modal-dica-box">
+        <strong>Dica da Curadoria:</strong> Aposte em scarpin de bico fino para criar uma linha contínua que alonga a silhueta.
+      </div>
+    </div>
+  </div>
+
+  <div id="dica3" class="modal-css">
+    <div class="modal-conteudo">
+      <a href="#fechar" class="fechar-modal">&times;</a>
+      <h2>Saia Plissada Cós Elástico</h2>
+      <p><strong>Tecido sugerido:</strong> Malha plissada que não precisa passar ferro.</p>
+      <div class="modal-dica-box">
+        <strong>Dica da Curadoria:</strong> Ideal para viagens e rotina corrida; combine com sapatilhas clássicas ou tênis casual limpo.
+      </div>
+    </div>
+  </div>
+
+  <div id="dica4" class="modal-css">
+    <div class="modal-conteudo">
+      <a href="#fechar" class="fechar-modal">&times;</a>
+      <h2>Saia Longuete Pregas Largas</h2>
+      <p><strong>Tecido sugerido:</strong> Alfaiataria leve ou crepe estruturado.</p>
+      <div class="modal-dica-box">
+        <strong>Dica da Curadoria:</strong> Fica impecável quando combinada com camisa social branca e bolsa estruturada.
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 Moda com Propósito</p>
+    <p>Equipe: Safira, Luciele, Letícia, Sarah, Isa Dafne e Ester Emília</p>
+    <p><strong>Informática para Internet</strong> | IFMA - Campus São José de Ribamar</p>
+  </footer>
+
+</body>
+</html>
