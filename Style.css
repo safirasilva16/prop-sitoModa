@@ -726,50 +726,185 @@ footer{
 }
 
 /* Modal de Dicas */
-.modal {
-    display: none;
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: rgba(125, 81, 99, 0.45);
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    z-index: 1000;
+
+.secao-virtuosa {
+    max-width: 1200px;
+    margin: 0 auto 70px;
+    padding: 0 30px;
 }
 
-.modal-conteudo {
-    background: white;
-    max-width: 500px;
-    width: 100%;
-    border-radius: 20px;
-    padding: 30px;
-    position: relative;
-    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
-}
-
-.modal-conteudo h2 {
+/* Títulos de seção (igual à página Looks) */
+.secao-virtuosa > h2 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 2rem;
+    font-size: 2.8rem;
+    font-weight: 600;
     color: #7d5163;
-    margin-bottom: 12px;
+    text-align: center;
+    margin-bottom: 30px;
 }
 
-.fechar-modal {
-    position: absolute;
-    top: 18px; right: 22px;
-    font-size: 1.5rem;
-    cursor: pointer;
-    color: #8a6072;
-    border: none;
-    background: none;
+.secao-virtuosa > h2::after {
+    content: "";
+    display: block;
+    width: 45px;
+    height: 2px;
+    background: #c48b9f;
+    margin: 12px auto 0;
 }
 
-.modal-dica-box {
-    background: #fff9fb;
-    padding: 15px;
-    border-left: 4px solid #c48b9f;
-    margin: 15px 0;
-    border-radius: 6px;
+.secao-virtuosa > .intro {
+    max-width: 600px;
+    margin: -16px auto 35px;
+    text-align: center;
+    color: #777;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* Grades */
+#textos, .dicas, .lista-artigos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+#textos > h2, #textos > .intro {
+    grid-column: 1 / -1;
+}
+
+/* Cards (textos, dicas e artigos) */
+.texto-bloco, .artigo {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 28px 26px;
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    transition: transform 0.4s ease;
+}
+
+.texto-bloco:hover, .artigo:hover {
+    transform: translateY(-8px);
+}
+
+.texto-bloco h3, .artigo h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: #7d5163;
+    margin-bottom: 8px;
+}
+
+.texto-bloco p, .artigo p {
     font-size: 0.9rem;
+    line-height: 1.7;
+    color: #666;
+}
+
+.dicas .texto-bloco {
+    text-align: center;
+}
+
+/* Lista de dicas dentro dos textos */
+.texto-bloco ul {
+    list-style: none;
+    margin-top: 16px;
+}
+
+.texto-bloco li {
+    margin-bottom: 8px;
+    padding: 10px 14px;
+    background: #fff9fb;
+    border-left: 4px solid #c48b9f;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: #666;
+}
+
+/* Imagens de capa */
+.capa {
+    display: block;
+    width: calc(100% + 52px);
+    height: 200px;
+    margin: -28px -26px 20px;
+    object-fit: cover;
+    object-position: center top;
+}
+
+.dicas .capa {
+    height: 170px;
+}
+
+/* Filtros */
+.filtros {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.filtros button {
+    height: 40px;
+    padding: 0 22px;
+    border: 1px solid #c79ab2;
+    border-radius: 25px;
+    background: transparent;
+    color: #8a6072;
+    font: 500 0.85rem 'Poppins', sans-serif;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.filtros button:hover,
+.filtros button[aria-pressed="true"] {
+    background: #c79ab2;
+    color: #fff;
+}
+
+.filtros button:focus-visible {
+    outline: 3px solid #c48b9f;
+    outline-offset: 2px;
+}
+
+/* Artigos */
+.artigo[hidden] {
+    display: none;
+}
+
+.artigo .categoria {
+    align-self: flex-start;
+    margin-bottom: 12px;
+    padding: 4px 12px;
+    background: #fff0f5;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: #c48b9f;
+}
+
+.artigo p {
+    flex-grow: 1;
+}
+
+.artigo time {
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid #f4dce4;
+    font-size: 0.8rem;
+    color: #8a6072;
+}
+
+@media (max-width: 650px) {
+    .secao-virtuosa {
+        padding: 0 18px;
+        margin-bottom: 55px;
+    }
+
+    .secao-virtuosa > h2 {
+        font-size: 2.4rem;
+    }
 }
