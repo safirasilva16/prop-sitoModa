@@ -110,11 +110,17 @@
     }
   </style>
 </head>
+
+<div id="imagemZoom" class="imagem-zoom" onclick="fecharImagem()">
+    <span class="fechar">&times;</span>
+    <img id="imagemAmpliada" src="Moda.png" alt="Logo Moda com Propósito">
+</div>
+  
 <body>
 
   <header>
     <div class="logo">
-      <img src="Moda.png" alt="Logo Moda com Propósito">
+      <img src="Moda.png" alt="Logo Moda com Propósito" onclick="abrirImagem(this)">
       <span>Moda com Propósito</span>
     </div>
     <nav>
