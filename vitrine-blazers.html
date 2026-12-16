@@ -253,6 +253,18 @@
 
     </div>
 </footer>
+
+  <script>
+function abrirImagem(imagem) {
+    document.getElementById("imagemAmpliada").src = imagem.src;
+    document.getElementById("imagemZoom").style.display = "flex";
+}
+
+
+function fecharImagem() {
+    document.getElementById("imagemZoom").style.display = "none";
+}
+</script>
   
 </body>
 </html>
