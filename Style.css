@@ -986,3 +986,20 @@ nav a:hover{
         font-size: 2.4rem;
     }
 }
+
+
+footer.footer {
+    display: block;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+/* Caso o rodapé ainda esteja dentro da grade */
+.vitrine-grid > .footer {
+    grid-column: 1 / -1;
+}
+
+      
+
+
