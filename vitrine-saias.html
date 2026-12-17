@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vitrine de Vestidos - Moda com Propósito</title>
+  <style>
+    @import url('https://googleapis.com');
+
+    *{ margin:0; padding:0; box-sizing:border-box; }
+    body{ font-family:'Poppins',sans-serif; background:#fff9fb; color:#444; }
+
+    header{
+        display:flex; justify-content:space-between; align-items:center;
+        padding:20px 8%; background:white; box-shadow:0 2px 15px rgba(0,0,0,0.08);
+    }
+    .logo{
+        display: flex; align-items: center; gap: 12px;
+        font-family: 'Cormorant Garamond', serif; font-size: 2.5rem;
+        font-weight: 600; color: #c79ab2;
+    }
+    .logo img{ width: 150px; height: 150px; object-fit: contain; }
+    nav ul{ display:flex; list-style:none; gap:30px; }
+    nav a{ text-decoration:none; color:#555; font-weight:500; transition:0.3s; }
+    nav a:hover{ color:#c48b9f; }
+
+    footer{
+        background:#f4dce4; text-align:center; padding:25px;
+        margin-top:60px; color:#6d4b58;
+    }
+
+    /* ESTILOS DA VITRINE */
+    .topo-vitrine { max-width: 1200px; margin: 40px auto 10px; padding: 0 20px; }
+    .btn-voltar {
+        display: inline-block; text-decoration: none; color: #8a6072;
+        font-weight: 500; font-size: 0.9rem; margin-bottom: 15px; transition: 0.3s;
+    }
+    .btn-voltar:hover { transform: translateX(-4px); color: #c48b9f; }
+    .topo-vitrine h1 {
+        font-family: 'Cormorant Garamond', serif; font-size: 3rem;
+        font-weight: 600; color: #7d5163; margin-bottom: 10px;
+    }
+    .topo-vitrine p { color: #666; max-width: 700px; font-size: 0.95rem; line-height: 1.7; }
+
+    .vitrine-grid {
+        max-width: 1200px; margin: 35px auto 60px; padding: 0 20px;
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;
+    }
+    .produto-card {
+        background: #ffffff; border-radius: 20px; overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08); display: flex;
+        flex-direction: column; transition: transform 0.4s ease;
+    }
+    .produto-card:hover { transform: translateY(-8px); }
+    .produto-img-box { width: 100%; height: 330px; background-color: #fff0f5; }
+    .produto-img-box img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+    .produto-info {
+        padding: 22px 20px 25px; display: flex; flex-direction: column;
+        flex-grow: 1; text-align: center;
+    }
+    .tag-ocasiao {
+        font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px;
+        color: #c48b9f; font-weight: 500; margin-bottom: 6px;
+    }
+    .produto-info h3 {
+        font-family: 'Cormorant Garamond', serif; font-size: 1.7rem;
+        font-weight: 600; color: #7d5163; margin-bottom: 8px;
+    }
+    .produto-info p { font-size: 0.88rem; color: #666; line-height: 1.6; flex-grow: 1; }
+    .preco-referencia {
+        font-weight: 500; color: #7d5163; font-size: 0.95rem;
+        margin: 15px 0; padding-top: 12px; border-top: 1px solid #f4dce4;
+    }
+    .btn-detalhes {
+        display: inline-block; width: 100%; padding: 11px; background: transparent;
+        color: #8a6072; border: 1px solid #c79ab2; border-radius: 25px;
+        text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: 0.3s ease;
+    }
+    .btn-detalhes:hover { background: #c79ab2; color: white; }
+
+    /* MODAL COM CSS PURO (:target) */
+    .modal-css {
+        position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+        background: rgba(125, 81, 99, 0.5); display: flex;
+        justify-content: center; align-items: center; padding: 20px;
+        opacity: 0; pointer-events: none; transition: opacity 0.3s ease; z-index: 1000;
+    }
+    .modal-css:target { opacity: 1; pointer-events: auto; }
+    .modal-conteudo {
+        background: white; max-width: 500px; width: 100%; border-radius: 20px;
+        padding: 30px; position: relative; box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+    }
+    .modal-conteudo h2 {
+        font-family: 'Cormorant Garamond', serif; font-size: 2rem;
+        color: #7d5163; margin-bottom: 12px;
+    }
+    .fechar-modal {
+        position: absolute; top: 18px; right: 22px; font-size: 1.6rem;
+        text-decoration: none; color: #8a6072; font-weight: bold;
+    }
+    .modal-dica-box {
+        background: #fff9fb; padding: 15px; border-left: 4px solid #c48b9f;
+        margin: 15px 0; border-radius: 6px; font-size: 0.9rem; line-height: 1.6;
+    }
+
+    @media(max-width: 950px){
+        .vitrine-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media(max-width: 768px){
+        header{ flex-direction:column; gap:15px; }
+        nav ul{ flex-wrap:wrap; justify-content:center; }
+        .vitrine-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="Moda.png" alt="Logo Moda com Propósito">
+      <span>Moda com Propósito</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="Looks.html">Looks</a></li>
+        <li><a href="Curadoria.html">Curadoria</a></li>
+        <li><a href="MulherVirtuosa.html">Mulher Virtuosa</a></li>
+        <li><a href="Apoio.html">Apoio</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="topo-vitrine">
+    <a href="Curadoria.html" class="btn-voltar">← Voltar para Curadoria de Preços</a>
+    <h1>Vitrine: Saias</h1>
+    <p> Modelagens fluidas, cortes de alfaiataria e comprimentos modestos que unem frescor,
+       conforto e feminilidade para o dia a dia ou ocasiões especiais.</p>
+  </section>
+
+  <main class="vitrine-grid">
+
+    
+    <article class="produto-card">
+      <div class="produto-img-box"><img src="vestidos.png" alt="Vestido Midi Floral"></div>
+      <div class="produto-info">
+        <span class="tag-ocasiao">Romântica & Atemporal</span>
+        <h3>Saia Midi Plissada</h3>
+        <p>Pregas delicadas que garantem um balanço leve e sofisticado ao caminhar,
+           ideal para produções femininas.</p>
+        <div class="preco-referencia">Faixa de preço: R$ 95,00 – R$ 130,00</div>
+        <a href="#dica1" class="btn-detalhes">Ver dicas de estilo</a>
+      </div>
+    </article>
+
+    
+    <article class="produto-card">
+      <div class="produto-img-box"><img src="vestidos.png" alt="Vestido Longo Plissado"></div>
+      <div class="produto-info">
+        <span class="tag-ocasiao"> Trabalho & Reuniões</span>
+        <h3> Saia Lápis de Alfaiataria</h3>
+        <p>Corte reto e estruturado na altura do joelho que transmite segurança, elegância e profissionalismo.</p>
+        <div class="preco-referencia">Faixa de preço: R$ 120,00 – R$ 160,00</div>
+        <a href="#dica2" class="btn-detalhes">Ver dicas de estilo</a>
+      </div>
+    </article>
+
+
+    <article class="produto-card">
+      <div class="produto-img-box"><img src="vestidos.png" alt="Vestido Chemise de Linho"></div>
+      <div class="produto-info">
+        <span class="tag-ocasiao">Casual & Versátil</span>
+        <h3>Saia Evasê Cintura Alta</h3>
+        <p> Modelagem em formato de "A" que marca suavemente a cintura e abre com fluidez,
+           valorizando todos os biotipos.</p>
+        <div class="preco-referencia">Faixa de preço: R$ 90,00 – R$ 125,00</div>
+        <a href="#dica3" class="btn-detalhes">Ver dicas de estilo</a>
+      </div>
+    </article>
+
+    
+    <article class="produto-card">
+      <div class="produto-img-box"><img src="vestidos.png" alt="Vestido Evasê Clássico"></div>
+      <div class="produto-info">
+        <span class="tag-ocasiao">Casual & Confortável</span>
+        <h3>Saia Jeans Midi com Botões</h3>
+        <p>Lavagem uniforme e acabamento modesto que unem praticidade, durabilidade e 
+          um toque moderno ao visual.</p>
+        <div class="preco-referencia">Faixa de preço: R$ 110,00 – R$ 145,00</div>
+        <a href="#dica4" class="btn-detalhes">Ver dicas de estilo</a>
+      </div>
+    </article>
+
+
+    <article class="produto-card">
+      <div class="produto-img-box"><img src="vestidos.png" alt="Vestido Envelope Rosé"></div>
+      <div class="produto-info">
+        <span class="tag-ocasiao">Leve & Delicada</span>
+        <h3> Saia Godê Fluida</h3>
+        <p>Caimento amplo e cheio de movimento que traz um ar romântico e acolhedor
+           para cultos e passeios diurnos.</p>
+        <div class="preco-referencia">Faixa de preço: R$ 85,00 – R$ 115,00</div>
+        <a href="#dica5" class="btn-detalhes">Ver dicas de estilo</a>
+      </div>
+    </article>
+
+
+    <article class="produto-card">
+      <div class="produto-img-box"><img src="vestidos.png" alt="Vestido em Laise"></div>
+      <div class="produto-info">
+        <span class="tag-ocasiao">Elegante & Estruturado</span>
+        <h3>Short Alfaiataria Cintura Alta</h3>
+        <p>Corte soltinho nas coxas com pregas frontais e comprimento modesto, 
+          perfeito para dias quentes com sofisticação.</p>
+        <div class="preco-referencia">Faixa de preço: R$ 130,00 – R$ 170,00</div>
+        <a href="#dica6" class="btn-detalhes">Ver dicas de estilo</a>
+      </div>
+    </article>
+
+
+    <article class="produto-card">
+      <div class="produto-img-box"><img src="vestidos.png" alt="Vestido Godê Manga Bufante"></div>
+      <div class="produto-info">
+        <span class="tag-ocasiao">Verão & Frescor</span>
+        <h3>Short em Linho com Cinto</h3>
+        <p>Tecido natural respirável com faixa na cintura que define a silhueta com leveza e charme.</p>
+        <div class="preco-referencia">Faixa de preço: R$ 105,00 – R$ 140,00</div>
+        <a href="#dica7" class="btn-detalhes">Ver dicas de estilo</a>
+      </div>
+    </article>
+
+       
+    <article class="produto-card">
+      <div class="produto-img-box"><img src="vestidos.png" alt="Vestido Canelado Midi"></div>
+      <div class="produto-info">
+        <span class="tag-ocasiao">Moderno & Discreto</span>
+        <h3> Bermuda Ciclista de Alfaiataria (Meia Coxa)</h3>
+        <p>Comprimento alongado até próximo ao joelho que oferece total conforto, 
+          liberdade e elegância para compromissos diurnos.</p>
+        <div class="preco-referencia">Faixa de preço: R$ 75,00 – R$ 98,00</div>
+        <a href="#dica8" class="btn-detalhes">Ver dicas de estilo</a>
+      </div>
+    </article>
+
+    <article class="produto-card">
+      <div class="produto-img-box"><img src="vestidos.png" alt="Vestido Crepe com Guipir"></div>
+      <div class="produto-info">
+        <span class="tag-ocasiao">Dia a Dia & Prático</span>
+        <h3>Short-Saia Assimétrico em Crepe</h3>
+        <p>A praticidade do short por baixo com a delicadeza visual da saia transpassada na frente,
+           garantindo segurança total.</p>
+        <div class="preco-referencia">Faixa de preço: R$ 135,00 – R$ 180,00</div>
+        <a href="#dica9" class="btn-detalhes">Ver dicas de estilo</a>
+      </div>
+    </article>
+
+  </main>
+
+  
+  <div id="dica1" class="modal-css">
+    <div class="modal-conteudo">
+      <a href="#fechar" class="fechar-modal">&times;</a>
+      <h2>Saia Midi Plissada</h2>
+      <p><strong>Tecido sugerido:</strong> Crepe chiffon ou tecido acetinado fosco com forro</p>
+      <div class="modal-dica-box">
+        <strong>Dica da Curadoria:</strong>  Combine com blusas mais sequinhas por
+         dentro da saia e sandálias de tiras finas ou sapatilhas de bico fino
+      </div>
+    </div>
+  </div>
+
+  <div id="dica2" class="modal-css">
+    <div class="modal-conteudo">
+      <a href="#fechar" class="fechar-modal">&times;</a>
+      <h2>Saia Lápis de Alfaiataria</h2>
+      <p><strong>Tecido sugerido:</strong>  Bengaline encorpado, ponto roma ou crepe alfaiataria</p>
+      <div class="modal-dica-box">
+        <strong>Dica da Curadoria:</strong> Use com camisas sociais de botões ou blusas de manga 
+        princesa e finalize com scarpin clássico
+      </div>
+    </div>
+  </div>
+
+  <div id="dica3" class="modal-css">
+    <div class="modal-conteudo">
+      <a href="#fechar" class="fechar-modal">&times;</a>
+      <h2>Saia Evasê Cintura Alta</h2>
+      <p><strong>Tecido sugerido:</strong> Tricoline encorpado, sarja leve ou crepe dunas</p>
+      <div class="modal-dica-box">
+        <strong>Dica da Curadoria:</strong> Excelente peça-coringa para usar tanto com blusas básicas 
+        no dia a dia quanto com renda em eventos especiais.
+      </div>
+    </div>
+  </div>
+
+  <div id="dica4" class="modal-css">
+    <div class="modal-conteudo">
+      <a href="#fechar" class="fechar-modal">&times;</a>
+      <h2> Saia Jeans Midi com Botões</h2>
+      <p><strong>Tecido sugerido:</strong> Jeans macio com leve elastano (lavagem escura ou média)</p>
+      <div class="modal-dica-box">
+        <strong>Dica da Curadoria:</strong> • Aposte em blusas listradas, camisas de linho ou tênis casuais 
+        limpos para um look descomplicado e elegante.
+
+      </div>
+    </div>
+  </div>
+
+  <div id="dica5" class="modal-css">
+    <div class="modal-conteudo">
+      <a href="#fechar" class="fechar-modal">&times;</a>
+      <h2>Saia Godê Fluida</h2>
+      <p><strong>Tecido sugerido:</strong> Viscose sarjada ou crepe leve que não marca</p>
+      <div class="modal-dica-box">
+        <strong>Dica da Curadoria:</strong> Como a saia já tem bastante roda, prefira partes de cima 
+        ajustadas ao corpo e cintos finos na cintura.
+      </div>
+    </div>
+  </div>
+
+  <div id="dica6" class="modal-css">
+    <div class="modal-conteudo">
+      <a href="#fechar" class="fechar-modal">&times;</a>
+      <h2>Short Alfaiataria Cintura Alta</h2>
+      <p><strong>Tecido sugerido:</strong> Crepe de alfaiataria encorpado ou gabardine leve</p>
+      <div class="modal-dica-box">
+        <strong>Dica da Curadoria:</strong> Combine com blusas de crepe fluido por dentro e
+         mocassim ou sandália de salto bloco para um visual arrumado.
+      </div>
+    </div>
+  </div>
+
+  <div id="dica7" class="modal-css">
+    <div class="modal-conteudo">
+      <a href="#fechar" class="fechar-modal">&times;</a>
+      <h2>Short em Linho com Cinto</h2>
+      <p><strong>Tecido sugerido:</strong> Linho misto com viscose (amassa menos e tem ótimo caimento).</p>
+      <div class="modal-dica-box">
+        <strong>Dica da Curadoria:</strong> Fica lindo com camisas leves de mangas dobradas e rasteiras 
+        elegantes em tons neutros ou caramelo.
+      </div>
+    </div>
+  </div>
+
+  <div id="dica8" class="modal-css">
+    <div class="modal-conteudo">
+      <a href="#fechar" class="fechar-modal">&times;</a>
+      <h2>• Bermuda Ciclista de Alfaiataria (Meia Coxa)</h2>
+      <p><strong>Tecido sugerido:</strong> Alfaiataria com elastano ou sarja macia</p>
+      <div class="modal-dica-box">
+        <strong>Dica da Curadoria:</strong> Use com blazers leves abertos ou blusas gola laço para 
+        criar um contraste moderno e sofisticado.
+      </div>
+    </div>
+  </div>
+
+  <div id="dica9" class="modal-css">
+    <div class="modal-conteudo">
+      <a href="#fechar" class="fechar-modal">&times;</a>
+      <h2> Short-Saia Assimétrico em Crepe</h2>
+      <p><strong>Tecido sugerido:</strong> Crepe dunas ou viscose encorpada (não amassa fácil)</p>
+      <div class="modal-dica-box">
+        <strong>Dica da Curadoria:</strong> Excelente opção para passeios em família ou viagens,
+         combinando bem com sapatilhas, mules ou tênis casual.
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 Moda com Propósito</p>
+  </footer>
+
+</body>
+</html>
