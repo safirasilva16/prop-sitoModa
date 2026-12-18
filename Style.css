@@ -311,7 +311,6 @@ nav a:hover{
     margin: 20px auto 25px;
 }
 
-/* FORÇA CENTRALIZAÇÃO E ALINHAMENTO DOS BOTÕES NA CURADORIA */
 .destaques .card {
     display: flex !important;
     flex-direction: column !important;
@@ -708,9 +707,7 @@ nav a:hover{
 .fechar:hover {
     color: #e5b6c7;
 }
-/* =========================================
-   ESTILOS DA VITRINE (CURADORIA)
-   ========================================= */
+
 .topo-vitrine {
     max-width: 1200px;
     margin: 40px auto 10px;
@@ -866,12 +863,6 @@ nav a:hover{
     color: white;
 }
 
-/* =========================================
-   PÁGINA MULHER VIRTUOSA
-========================================= */
-
-/* SEÇÕES */
-
 .secao-virtuosa {
     max-width: 1200px;
     margin: 0 auto 70px;
@@ -906,10 +897,6 @@ nav a:hover{
 }
 
 
-/* =========================================
-   TEXTOS PARA REFLETIR
-========================================= */
-
 #textos {
     display: block;
 }
@@ -919,8 +906,6 @@ nav a:hover{
     grid-template-columns: repeat(3, 1fr);
     gap: 25px;
 }
-
-/* Reutiliza o modelo .card existente */
 
 .cartoes-reflexao .card {
     width: 100%;
@@ -938,9 +923,6 @@ nav a:hover{
 }
 
 
-/* =========================================
-   MODAL DE DICAS
-========================================= */
 
 .modal-fundo {
     display: none;
@@ -1019,11 +1001,6 @@ nav a:hover{
         transform: translateY(0);
     }
 }
-
-
-/* =========================================
-   ARTIGOS
-========================================= */
 
 .filtros {
     display: flex;
@@ -1116,11 +1093,6 @@ nav a:hover{
     color: #8a6072;
 }
 
-
-/* =========================================
-   DICAS DE MODA E COMPORTAMENTO
-========================================= */
-
 .dicas {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1168,11 +1140,6 @@ nav a:hover{
     object-fit: cover;
     object-position: center top;
 }
-
-
-/* =========================================
-   ZOOM DE IMAGENS
-========================================= */
 
 .imagem-zoom {
     display: none;
@@ -1356,16 +1323,15 @@ footer.footer {
         flex-direction: column;
     }
 }
-  /* =========================================
-   AJUSTE FINAL DE TODOS OS BOTÕES DO SITE
-========================================= */
 
-/* 1. Botões contornados (Cards da Curadoria, Vitrines e Combinador) */
+
 .card-botao,
 .btn-detalhes,
 .btn-vitrine,
 .btn-secundario {
-    display: inline-flex !important;
+    display: flex !important;
+    width: fit-content !important;
+    margin: 20px auto !important; 
     align-items: center !important;
     justify-content: center !important;
     min-width: 155px;
@@ -1392,21 +1358,20 @@ footer.footer {
     color: #ffffff !important;
     transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(199, 154, 178, 0.3);
+    
 }
 
-/* 2. Garante largura total apenas dentro dos cards das vitrines */
 .produto-info .btn-detalhes {
     width: 100% !important;
 }
 
-/* 3. Centraliza e alinha na mesma altura nos cards da Curadoria */
+
 .destaques .card .card-botao {
     margin: 20px auto 0 !important;
 }
 
-/* 4. Botão Voltar (Topo das Vitrines) */
 .btn-voltar {
-    display: inline-flex !important;
+    display: flex !important;
     align-items: center !important;
     gap: 6px;
     padding: 8px 18px !important;
@@ -1424,8 +1389,7 @@ footer.footer {
     color: #7d5163 !important;
     transform: translateX(-4px);
 }
-    
-/* Garante que qualquer botão com .card-botao fique centralizado e sem sublinhado */
+
 a.card-botao,
 a.card-botao:visited {
     display: inline-flex !important;
