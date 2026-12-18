@@ -1,0 +1,207 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro · Moda com Propósito</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Lato:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="Cadastro.css">
+</head>
+
+<body>
+
+    <section class="panel-visual">
+
+        <div class="brand">Moda com Propósito</div>
+
+        <div class="quote">
+            <p class="big">"Sua essência merece ser celebrada."</p>
+            <span>Moda, autoestima e inteligência emocional feminina.</span>
+        </div>
+
+    </section>
+
+
+    <section class="panel-form">
+
+        <div class="form-wrap">
+
+            <div class="monogram">M</div>
+
+            <h1>Crie sua conta</h1>
+
+            <p class="subtitle">
+                Comece sua jornada com a gente
+            </p>
+
+
+            <form id="cadastroForm" novalidate>
+
+                <div class="field">
+                    <label for="nome">Nome completo</label>
+
+                    <input
+                        type="text"
+                        id="nome"
+                        name="nome"
+                        placeholder="Digite seu nome completo"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
+
+
+                <div class="field">
+                    <label for="email">E-mail</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="seuemail@exemplo.com"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+
+                <div class="field">
+                    <label for="senha">Senha</label>
+
+                    <input
+                        type="password"
+                        id="senha"
+                        name="senha"
+                        placeholder="Crie uma senha"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+
+                <div class="field">
+                    <label for="confirmarSenha">Confirmar senha</label>
+
+                    <input
+                        type="password"
+                        id="confirmarSenha"
+                        name="confirmarSenha"
+                        placeholder="Digite sua senha novamente"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                    >
+                </div>
+
+
+                <div class="terms">
+                    <label>
+                        <input
+                            type="checkbox"
+                            id="termos"
+                            name="termos"
+                            required
+                        >
+
+                        <span>
+                            Li e aceito os termos de uso e a política de privacidade.
+                        </span>
+                    </label>
+                </div>
+
+
+                <button type="submit" class="btn-primary">
+                    Criar minha conta
+                </button>
+
+            </form>
+
+
+            <p class="footer-note">
+                Já tem uma conta?
+                <a href="Login.html">Entrar</a>
+            </p>
+
+        </div>
+
+    </section>
+
+
+<script>
+    document.getElementById('cadastroForm').addEventListener('submit', async function(e) {
+
+        e.preventDefault();
+
+        const nome = document.getElementById('nome').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const senha = document.getElementById('senha').value;
+        const confirmarSenha = document.getElementById('confirmarSenha').value;
+        const termos = document.getElementById('termos').checked;
+
+        if (!nome || !email || !senha || !confirmarSenha) {
+            alert('Preencha todos os campos.');
+            return;
+        }
+
+        if (senha.length < 8) {
+            alert('A senha deve possuir pelo menos 8 caracteres.');
+            return;
+        }
+
+        if (senha !== confirmarSenha) {
+            alert('As senhas não coincidem.');
+            return;
+        }
+
+        if (!termos) {
+            alert('Você precisa aceitar os termos de uso.');
+            return;
+        }
+
+        try {
+            const resposta = await fetch('/cadastro', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    nome,
+                    email,
+                    senha,
+                    confirmarSenha,
+                    termos
+                })
+            });
+
+            const resultado = await resposta.json();
+
+            if (!resposta.ok) {
+                alert(resultado.mensagem);
+                return;
+            }
+
+            alert(resultado.mensagem);
+
+            document.getElementById('cadastroForm').reset();
+
+            window.location.href = 'Login.html';
+
+        } catch (erro) {
+            console.error('Erro ao realizar cadastro:', erro);
+
+            alert('Não foi possível conectar ao servidor. Tente novamente.');
+        }
+
+    });
+</script>
+
+    
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Recuperar senha · Moda com Propósito</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Lato:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="Esquecersenha.css">
+</head>
+
+<body>
+
+    <section class="panel-visual">
+
+        <div class="brand">Moda com Propósito</div>
+
+        <div class="quote">
+            <p class="big">
+                "Cada recomeço é uma oportunidade de florescer."
+            </p>
+
+            <span>
+                Moda, autoestima e inteligência emocional feminina.
+            </span>
+        </div>
+
+    </section>
+
+
+    <section class="panel-form">
+
+        <div class="form-wrap">
+
+            <div class="monogram">M</div>
+
+            <h1>Esqueceu sua senha?</h1>
+
+            <p class="subtitle">
+                Não se preocupe! Vamos ajudar você a recuperar o acesso à sua conta.
+            </p>
+
+
+            <form id="recuperacaoForm" novalidate>
+
+                <div class="field">
+
+                    <label for="email">E-mail cadastrado</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="seuemail@exemplo.com"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <button type="submit" class="btn-primary">
+                    Enviar link de recuperação
+                </button>
+
+            </form>
+
+
+            <p class="footer-note">
+                Lembrou sua senha?
+                <a href="Login.html">Voltar ao login</a>
+            </p>
+
+        </div>
+
+    </section>
+
+<script>
+document.getElementById('recuperacaoForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const email = document.getElementById('email').value.trim();
+    const botao = document.querySelector('.btn-primary');
+
+    if (!email) {
+        alert('Informe seu e-mail para continuar.');
+        return;
+    }
+
+    if (!document.getElementById('email').checkValidity()) {
+        alert('Digite um endereço de e-mail válido.');
+        return;
+    }
+
+    try {
+        botao.disabled = true;
+        botao.textContent = 'Enviando...';
+
+        const resposta = await fetch('/recuperar-senha', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ email })
+        });
+
+        const resultado = await resposta.json();
+
+        alert(resultado.mensagem);
+
+    } catch (erro) {
+        console.error('Erro na recuperação:', erro);
+        alert('Não foi possível conectar ao servidor.');
+    } finally {
+        botao.disabled = false;
+        botao.textContent = 'Enviar link de recuperação';
+    }
+});
+</script>
+    
+</body>
+</html>

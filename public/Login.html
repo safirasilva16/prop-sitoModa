@@ -39,7 +39,7 @@
             <input type="checkbox" id="lembrar" name="lembrar">
             Lembrar de mim
           </label>
-          <a href="#">Esqueceu a senha?</a>
+          <a href="Esquecersenha.html">Esqueceu a senha?</a>
         </div>
 
         <button type="submit" class="btn-primary">Entrar</button>
@@ -52,26 +52,62 @@
       </button>
 
       <p class="footer-note">
-        Ainda não tem conta? <a href="#">Cadastre-se</a>
+        Ainda não tem conta? <a href="Cadastro.html">Cadastre-se</a>
       </p>
     </div>
   </section>
 
-  <script>
-    document.getElementById('loginForm').addEventListener('submit', function(e){
-      e.preventDefault();
-      const email = document.getElementById('email').value.trim();
-      const senha = document.getElementById('senha').value;
+ 
+<script>
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
 
-      if(!email || !senha){
-        alert('Preencha e-mail e senha para continuar.');
-        return;
-      }
+        const email = document.getElementById('email').value.trim();
+        const senha = document.getElementById('senha').value;
+        const botao = document.querySelector('.btn-primary');
 
-      console.log('Tentativa de login:', { email });
-      alert('Login enviado! Conecte este formulário à sua API de autenticação.');
+        if (!email || !senha) {
+            alert('Preencha e-mail e senha para continuar.');
+            return;
+        }
+
+        try {
+            botao.disabled = true;
+            botao.textContent = 'Entrando...';
+
+            const resposta = await fetch('/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    email,
+                    senha
+                })
+            });
+
+            const resultado = await resposta.json();
+
+            if (!resposta.ok) {
+                alert(resultado.mensagem);
+                return;
+            }
+
+            alert(resultado.mensagem);
+
+            window.location.href = 'index.html';
+
+        } catch (erro) {
+            console.error('Erro ao realizar login:', erro);
+
+            alert('Não foi possível conectar ao servidor. Tente novamente.');
+
+        } finally {
+            botao.disabled = false;
+            botao.textContent = 'Entrar';
+        }
     });
-  </script>
+</script>
 
 </body>
 </html>
