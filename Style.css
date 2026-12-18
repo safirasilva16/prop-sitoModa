@@ -1392,7 +1392,9 @@ footer.footer {
 
 a.card-botao,
 a.card-botao:visited {
-    display: inline-flex !important;
+    display: flex !important;
+    width: fit-content !important;
+    margin: 20px auto !important; 
     align-items: center !important;
     justify-content: center !important;
     padding: 12px 30px !important;
