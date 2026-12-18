@@ -266,6 +266,42 @@ nav a:hover{
     color:white;
 }
 
+/* =========================================
+   ESTILIZAÇÃO DO BOTÃO "VER VITRINE" (CURADORIA)
+========================================= */
+.look a,
+.card a:not(.card-botao),
+.produto-info a,
+.btn-vitrine {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: max-content;
+    min-width: 155px;
+    height: 42px;
+    padding: 0 24px;
+    margin: 15px auto 22px;
+    border: 1.5px solid #c79ab2;
+    border-radius: 25px;
+    background: transparent;
+    color: #8a6072;
+    text-decoration: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.look a:hover,
+.card a:not(.card-botao):hover,
+.produto-info a:hover,
+.btn-vitrine:hover {
+    background: #c79ab2;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(199, 154, 178, 0.3);
+}
+
 .footer {
     background: #f4dce4;
     text-align: center;
@@ -317,9 +353,6 @@ nav a:hover{
     color: #8a737b;
     margin: 0;
 }
-
-
-/* RESPONSIVIDADE DO RODAPÉ */
 
 
 @media (max-width: 600px) {
