@@ -1214,14 +1214,11 @@ footer.footer {
     box-sizing: border-box;
 }
 
-/* Caso o rodapé ainda esteja dentro da grade */
+
 .vitrine-grid > .footer {
     grid-column: 1 / -1;
 }
 
-/* =========================================
-   COMBINADOR DE PEÇAS (CURADORIA)
-========================================= */
 .provador-container {
     max-width: 900px;
     margin: 60px auto 70px;
@@ -1359,5 +1356,73 @@ footer.footer {
         flex-direction: column;
     }
 }
-      
+  /* =========================================
+   AJUSTE FINAL DE TODOS OS BOTÕES DO SITE
+========================================= */
+
+/* 1. Botões contornados (Cards da Curadoria, Vitrines e Combinador) */
+.card-botao,
+.btn-detalhes,
+.btn-vitrine,
+.btn-secundario {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 155px;
+    padding: 11px 24px !important;
+    background-color: transparent !important;
+    color: #8a6072 !important;
+    border: 1.5px solid #c79ab2 !important;
+    border-radius: 25px !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 0.85rem !important;
+    font-weight: 500 !important;
+    text-decoration: none !important;
+    text-align: center !important;
+    cursor: pointer !important;
+    transition: all 0.3s ease !important;
+    box-sizing: border-box !important;
+}
+
+.card-botao:hover,
+.btn-detalhes:hover,
+.btn-vitrine:hover,
+.btn-secundario:hover {
+    background-color: #c79ab2 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(199, 154, 178, 0.3);
+}
+
+/* 2. Garante largura total apenas dentro dos cards das vitrines */
+.produto-info .btn-detalhes {
+    width: 100% !important;
+}
+
+/* 3. Centraliza e alinha na mesma altura nos cards da Curadoria */
+.destaques .card .card-botao {
+    margin: 20px auto 0 !important;
+}
+
+/* 4. Botão Voltar (Topo das Vitrines) */
+.btn-voltar {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px;
+    padding: 8px 18px !important;
+    background-color: #fff0f5 !important;
+    color: #8a6072 !important;
+    border-radius: 20px !important;
+    text-decoration: none !important;
+    font-size: 0.88rem !important;
+    font-weight: 500 !important;
+    transition: all 0.3s ease !important;
+}
+
+.btn-voltar:hover {
+    background-color: #f4dce4 !important;
+    color: #7d5163 !important;
+    transform: translateX(-4px);
+}
+    
 
