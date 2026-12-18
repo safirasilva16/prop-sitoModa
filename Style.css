@@ -266,9 +266,6 @@ nav a:hover{
     color:white;
 }
 
-/* =========================================
-   ESTILIZAÇÃO DO BOTÃO "VER VITRINE" (CURADORIA)
-========================================= */
 .look a,
 .card a:not(.card-botao),
 .produto-info a,
@@ -300,6 +297,18 @@ nav a:hover{
     color: #ffffff;
     transform: translateY(-2px);
     box-shadow: 0 5px 15px rgba(199, 154, 178, 0.3);
+}
+
+.card {
+    text-align: center;
+}
+
+.card .card-botao,
+.card .btn-vitrine {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto 25px;
 }
 
 .footer {
