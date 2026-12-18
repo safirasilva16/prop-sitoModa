@@ -1219,5 +1219,145 @@ footer.footer {
     grid-column: 1 / -1;
 }
 
+/* =========================================
+   COMBINADOR DE PEÇAS (CURADORIA)
+========================================= */
+.provador-container {
+    max-width: 900px;
+    margin: 60px auto 70px;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.provador-container h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.8rem;
+    font-weight: 600;
+    color: #7d5163;
+    margin-bottom: 10px;
+}
+
+.provador-container h2::after {
+    content: "";
+    display: block;
+    width: 45px;
+    height: 2px;
+    background: #c48b9f;
+    margin: 12px auto 14px;
+}
+
+.provador-container > p {
+    color: #666;
+    max-width: 650px;
+    margin: 0 auto 35px;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.painel-combinacao {
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 35px 25px;
+    box-shadow: 0 12px 30px rgba(125, 81, 99, 0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.faixa-peca {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px 20px;
+    background: #fff9fb;
+    border: 1px solid #f4dce4;
+    border-radius: 18px;
+}
+
+.btn-seta {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 1.5px solid #c79ab2;
+    background: white;
+    color: #8a6072;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.3s;
+    flex-shrink: 0;
+}
+
+.btn-seta:hover {
+    background: #c79ab2;
+    color: white;
+    transform: scale(1.08);
+}
+
+.peca-visual {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    flex-grow: 1;
+    justify-content: center;
+    text-align: left;
+}
+
+.peca-visual img {
+    width: 145px;
+    height: 165px;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 14px;
+    background: #fff0f5;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+.peca-detalhes span {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #c48b9f;
+    font-weight: 500;
+}
+
+.peca-detalhes h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    color: #7d5163;
+    margin: 4px 0;
+}
+
+.peca-detalhes p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.resumo-look {
+    margin-top: 8px;
+    padding-top: 22px;
+    border-top: 1px solid #f4dce4;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.total-estimado {
+    font-size: 1.05rem;
+    color: #7d5163;
+    font-weight: 500;
+}
+
+@media (max-width: 650px) {
+    .peca-visual {
+        flex-direction: column;
+        text-align: center;
+    }
+    .resumo-look {
+        flex-direction: column;
+    }
+}
       
 
