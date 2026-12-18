@@ -1,4 +1,4 @@
-@import url('https://googleapis.com');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Poppins:wght@300;400;500&display=swap');
 
 *{
     margin:0;
@@ -59,7 +59,7 @@ nav a:hover{
     background:
     linear-gradient(rgba(255,255,255,0.35),
     rgba(255,255,255,0.35)),
-    url("https://unsplash.com")
+    url("https://images.unsplash.com/photo-1496747611176-843222e1e57c")
     center/cover;
     display:flex;
     align-items:center;
@@ -79,28 +79,17 @@ nav a:hover{
     margin-bottom:30px;
 }
 
-.btn,
-.btn-primario,
-button[type="submit"]{
-    display:inline-block;
+.btn{
     text-decoration:none;
     background:#c48b9f;
     color:white;
     padding:14px 35px;
-    border:none;
     border-radius:30px;
-    font-family:'Poppins',sans-serif;
-    font-size:0.95rem;
-    font-weight:500;
-    cursor:pointer;
     transition:0.3s;
 }
 
-.btn:hover,
-.btn-primario:hover,
-button[type="submit"]:hover{
+.btn:hover{
     background:#b4758c;
-    transform:translateY(-2px);
 }
 
 .banner-content{
@@ -192,60 +181,198 @@ button[type="submit"]:hover{
     object-position:center top;
 }
 
+.card h3{
+    padding:20px 20px 10px;
+    color:#7d5163;
+}
+
+.card p{
+    padding:0 20px 20px;
+}
+
 .card-conteudo{
     padding:20px 20px 25px;
+
     text-align:center;
+
     display:flex;
     flex-direction:column;
+
     min-height:190px;
 }
 
 .card h3{
     font-family:'Cormorant Garamond',serif;
+
     font-size:1.8rem;
+
     font-weight:600;
+
     color:#7d5163;
+
     margin-bottom:8px;
 }
 
 .card p{
     padding:0;
+
     margin:0 auto;
+
     max-width:260px;
+
     font-size:0.9rem;
+
     line-height:1.6;
+
     color:#666;
 }
 
 .card-botao{
     display:inline-flex;
+
     align-items:center;
     justify-content:center;
+
     width:max-content;
+
     min-width:150px;
+
     height:42px;
-    padding:0 22px;
+
     margin:20px auto 0;
-    border:1.5px solid #c79ab2;
+
+    border:1px solid #c79ab2;
+
     border-radius:25px;
+
     background:transparent;
+
     color:#8a6072;
+
     text-decoration:none;
+
     font-family:'Poppins',sans-serif;
+
     font-size:0.85rem;
+
     font-weight:500;
-    cursor:pointer;
+
     transition:0.3s ease;
 }
 
 .card-botao:hover{
     background:#c79ab2;
+
     color:white;
 }
 
-/* =========================================
-   PÁGINA LOOKS
-========================================= */
+.footer {
+    background: #f4dce4;
+    text-align: center;
+    padding: 25px 20px 12px;
+    margin-top: 40px;
+    color: #6d4b58;
+}
+
+
+.footer-container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+
+.footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #7d5163;
+    margin-bottom: 10px;
+}
+
+
+.devs {
+    font-size: 0.8rem;
+    color: #77636a;
+    line-height: 1.7;
+    margin: 8px auto;
+    max-width: 750px;
+}
+
+
+.footer-escola {
+    font-size: 0.75rem;
+    color: #806c73;
+    margin: 8px 0 18px;
+}
+
+
+.footer-bottom {
+    border-top: 1px solid rgba(125, 81, 99, 0.2);
+    padding-top: 10px;
+}
+
+
+.footer-bottom p {
+    font-size: 0.7rem;
+    color: #8a737b;
+    margin: 0;
+}
+
+
+/* RESPONSIVIDADE DO RODAPÉ */
+
+
+@media (max-width: 600px) {
+
+
+    .footer {
+        padding: 22px 15px 12px;
+    }
+
+
+    .footer-logo {
+        font-size: 1.5rem;
+    }
+
+
+    .devs {
+        font-size: 0.72rem;
+    }
+
+
+    .footer-escola {
+        font-size: 0.7rem;
+    }
+
+
+    .footer-bottom p {
+        font-size: 0.65rem;
+    }
+
+
+}
+
+@media(max-width:768px){
+
+    header{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .banner h1{
+        font-size:2.8rem;
+    }
+
+    .card{
+        width:100%;
+    }
+}
+
 .pagina-looks {
     background: #fff9fb;
 }
@@ -291,55 +418,77 @@ button[type="submit"]:hover{
     font-size: 2.8rem;
     font-weight: 600;
     color: #7d5163;
+
     margin: 0 0 8px;
 }
 
 .pagina-looks .titulo-categoria h2::after {
     content: "";
     display: block;
+
     width: 45px;
     height: 2px;
+
     background: #c48b9f;
+
     margin: 12px auto 14px;
 }
 
 .pagina-looks .titulo-categoria p {
     margin: 0 auto;
+
     max-width: 600px;
+
     color: #777;
+
     font-size: 0.95rem;
+
     line-height: 1.7;
 }
 
 .pagina-looks .looks-galeria {
     display: grid;
+
     grid-template-columns: repeat(3, 1fr);
+
     gap: 30px;
+
     width: 100%;
 }
 
 .pagina-looks .look {
     background: #ffffff;
+
     border-radius: 18px;
+
     overflow: hidden;
+
     box-shadow: 0 7px 22px rgba(0, 0, 0, 0.07);
+
     transition: 0.35s ease;
+
     display: flex;
     flex-direction: column;
 }
 
+
 .pagina-looks .look:hover {
     transform: translateY(-6px);
+
     box-shadow: 0 14px 30px rgba(125, 81, 99, 0.15);
 }
 
 .pagina-looks .look img {
     display: block;
+
     width: 100%;
+
     height: 320px;
+
     object-fit: contain;
+
     object-position: center;
-    cursor: zoom-in;
+
     transition: transform 0.4s ease;
 }
 
@@ -349,34 +498,156 @@ button[type="submit"]:hover{
 
 .pagina-looks .look h3 {
     font-family: 'Cormorant Garamond', serif;
+
     font-size: 1.65rem;
+
     font-weight: 600;
+
     color: #7d5163;
+
     text-align: center;
+
     margin: 0;
+
     padding: 20px 20px 8px;
 }
 
 .pagina-looks .look p {
     font-family: 'Poppins', sans-serif;
+
     font-size: 0.88rem;
+
     line-height: 1.7;
+
     color: #666;
+
     text-align: center;
+
     margin: 0;
+
     padding: 0 25px 25px;
 }
 
 .pagina-looks .look p::after {
     content: "✦";
+
     display: block;
+
     color: #c48b9f;
+
     font-size: 0.7rem;
+
     margin-top: 14px;
+}
+
+
+@media (max-width: 950px) {
+
+    .pagina-looks .looks-galeria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .pagina-looks .sobre {
+        padding: 50px 20px 35px;
+    }
+
+    .pagina-looks .sobre h2 {
+        font-size: 2.6rem;
+    }
+
+    .pagina-looks .categoria {
+        padding: 0 18px;
+        margin-bottom: 65px;
+    }
+
+    .pagina-looks .titulo-categoria h2 {
+        font-size: 2.4rem;
+    }
+
+    .pagina-looks .looks-galeria {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .pagina-looks .look img {
+        height: 380px;
+    }
+
+}
+
+.sair{
+    color:#555;
+    font-weight:500;
+}
+.sair:hover{
+    color:#c48b9f;
+}
+
+.pagina-looks .look img {
+    cursor: zoom-in;
+}
+
+.imagem-zoom {
+    display: none;
+
+    position: fixed;
+    z-index: 9999;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background: rgba(40, 25, 32, 0.75);
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px;
+}
+
+.imagem-zoom img {
+    max-width: 90%;
+    max-height: 90%;
+
+    width: auto;
+    height: auto;
+
+    object-fit: contain;
+
+    border-radius: 15px;
+
+    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+}
+
+.fechar {
+    position: absolute;
+
+    top: 25px;
+    right: 35px;
+
+    font-size: 40px;
+
+    color: white;
+
+    cursor: pointer;
+
+    font-family: Arial, sans-serif;
+
+    transition: 0.3s;
+}
+
+.fechar:hover {
+    color: #e5b6c7;
 }
 /* =========================================
    ESTILOS DA VITRINE (CURADORIA)
-========================================= */
+   ========================================= */
 .topo-vitrine {
     max-width: 1200px;
     margin: 40px auto 10px;
@@ -384,24 +655,18 @@ button[type="submit"]:hover{
 }
 
 .btn-voltar {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 18px;
-    background-color: #fff0f5;
-    color: #8a6072;
-    border-radius: 20px;
+    display: inline-block;
     text-decoration: none;
+    color: #8a6072;
     font-weight: 500;
-    font-size: 0.88rem;
-    margin-bottom: 18px;
-    transition: transform 0.2s, background 0.3s, color 0.3s;
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    transition: transform 0.2s, color 0.3s;
 }
 
 .btn-voltar:hover {
-    background-color: #f4dce4;
     transform: translateX(-4px);
-    color: #7d5163;
+    color: #c48b9f;
 }
 
 .topo-vitrine h1 {
@@ -424,7 +689,7 @@ button[type="submit"]:hover{
     margin: 35px auto 60px;
     padding: 0 20px;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
     gap: 30px;
 }
 
@@ -519,70 +784,31 @@ button[type="submit"]:hover{
     border-top: 1px solid #f4dce4;
 }
 
-/* BOTÃO DOS CARDS DA VITRINE (PARA <a> E <button>) */
-.btn-detalhes,
-.btn-secundario {
-    display: inline-block;
+.btn-detalhes {
     width: 100%;
-    padding: 11px 20px;
+    padding: 11px;
     background: transparent;
     color: #8a6072;
-    border: 1.5px solid #c79ab2;
+    border: 1px solid #c79ab2;
     border-radius: 25px;
-    text-decoration: none;
-    text-align: center;
     font-family: 'Poppins', sans-serif;
     font-size: 0.85rem;
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: 0.3s ease;
 }
 
-.btn-detalhes:hover,
-.btn-secundario:hover {
+.btn-detalhes:hover {
     background: #c79ab2;
-    color: #ffffff;
-    transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(199, 154, 178, 0.3);
-}
-
-/* MODAL COM CSS PURO (:target) PARA AS VITRINES */
-.modal-css {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(125, 81, 99, 0.5);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.3s ease;
-    z-index: 10000;
-}
-
-.modal-css:target {
-    opacity: 1;
-    pointer-events: auto;
-}
-
-.modal-dica-box {
-    background: #fff9fb;
-    padding: 15px;
-    border-left: 4px solid #c48b9f;
-    margin: 15px 0;
-    border-radius: 6px;
-    font-size: 0.9rem;
-    line-height: 1.6;
-    color: #555;
+    color: white;
 }
 
 /* =========================================
    PÁGINA MULHER VIRTUOSA
 ========================================= */
+
+/* SEÇÕES */
+
 .secao-virtuosa {
     max-width: 1200px;
     margin: 0 auto 70px;
@@ -616,6 +842,11 @@ button[type="submit"]:hover{
     line-height: 1.7;
 }
 
+
+/* =========================================
+   TEXTOS PARA REFLETIR
+========================================= */
+
 #textos {
     display: block;
 }
@@ -625,6 +856,8 @@ button[type="submit"]:hover{
     grid-template-columns: repeat(3, 1fr);
     gap: 25px;
 }
+
+/* Reutiliza o modelo .card existente */
 
 .cartoes-reflexao .card {
     width: 100%;
@@ -641,7 +874,11 @@ button[type="submit"]:hover{
     cursor: pointer;
 }
 
-/* MODAL DE DICAS (JAVASCRIPT & CSS) */
+
+/* =========================================
+   MODAL DE DICAS
+========================================= */
+
 .modal-fundo {
     display: none;
     position: fixed;
@@ -663,19 +900,19 @@ button[type="submit"]:hover{
 .modal-conteudo {
     position: relative;
     width: 100%;
-    max-width: 480px;
+    max-width: 420px;
     padding: 30px;
     background: white;
-    border-radius: 20px;
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    border-radius: 16px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.15);
     animation: aparecerModal 0.25s ease;
 }
 
 .modal-conteudo h2 {
     font-family: 'Cormorant Garamond', serif;
-    font-size: 1.9rem;
-    color: #7d5163;
-    margin-bottom: 14px;
+    font-size: 1.7rem;
+    color: #89596e;
+    margin-bottom: 18px;
 }
 
 .modal-conteudo ul {
@@ -699,14 +936,12 @@ button[type="submit"]:hover{
 
 .fechar-modal {
     position: absolute;
-    top: 15px;
-    right: 20px;
+    top: 12px;
+    right: 15px;
     border: none;
     background: transparent;
-    color: #8a6072;
-    text-decoration: none;
-    font-size: 26px;
-    font-weight: bold;
+    color: #89596e;
+    font-size: 25px;
     cursor: pointer;
 }
 
@@ -715,13 +950,18 @@ button[type="submit"]:hover{
         opacity: 0;
         transform: translateY(10px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* ARTIGOS */
+
+/* =========================================
+   ARTIGOS
+========================================= */
+
 .filtros {
     display: flex;
     flex-wrap: wrap;
@@ -813,7 +1053,11 @@ button[type="submit"]:hover{
     color: #8a6072;
 }
 
-/* DICAS DE MODA E COMPORTAMENTO */
+
+/* =========================================
+   DICAS DE MODA E COMPORTAMENTO
+========================================= */
+
 .dicas {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -862,16 +1106,10 @@ button[type="submit"]:hover{
     object-position: center top;
 }
 
+
 /* =========================================
-   ZOOM DE IMAGENS & UTILITÁRIOS
+   ZOOM DE IMAGENS
 ========================================= */
-.sair{
-    color:#555;
-    font-weight:500;
-}
-.sair:hover{
-    color:#c48b9f;
-}
 
 .imagem-zoom {
     display: none;
@@ -896,134 +1134,27 @@ button[type="submit"]:hover{
     box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
 }
 
-.fechar,
 .imagem-zoom .fechar {
     position: absolute;
     top: 25px;
     right: 35px;
     font-size: 40px;
-color: white;
-cursor: pointer;
-font-family: Arial, sans-serif;
-transition: 0.3s;
+    color: white;
+    cursor: pointer;
 }
-.fechar:hover,
-.imagem-zoom .fechar:hover {
-color: #e5b6c7;
+
+
+footer.footer {
+    display: block;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
 }
-/* =========================================
-RODAPÉ & RESPONSIVIDADE GERAL
-========================================= */
-.footer,
-footer.footer,
-footer {
-display: block;
-width: 100%;
-max-width: none;
-box-sizing: border-box;
-background: #f4dce4;
-text-align: center;
-padding: 25px 20px 12px;
-margin-top: 60px;
-color: #6d4b58;
+
+/* Caso o rodapé ainda esteja dentro da grade */
+.vitrine-grid > .footer {
+    grid-column: 1 / -1;
 }
-.vitrine-grid > .footer,
-.vitrine-grid > footer {
-grid-column: 1 / -1;
-}
-.footer-container {
-max-width: 1100px;
-margin: auto;
-}
-.footer-logo {
-font-family: 'Cormorant Garamond', serif;
-font-size: 1.8rem;
-font-weight: 600;
-color: #7d5163;
-margin-bottom: 10px;
-}
-.devs {
-font-size: 0.8rem;
-color: #77636a;
-line-height: 1.7;
-margin: 8px auto;
-max-width: 750px;
-}
-.footer-escola {
-font-size: 0.75rem;
-color: #806c73;
-margin: 8px 0 18px;
-}
-.footer-bottom {
-border-top: 1px solid rgba(125, 81, 99, 0.2);
-padding-top: 10px;
-}
-.footer-bottom p {
-font-size: 0.7rem;
-color: #8a737b;
-margin: 0;
-}
-@media (max-width: 950px) {
-.pagina-looks .looks-galeria,
-.vitrine-grid,
-.cartoes-reflexao,
-.dicas {
-grid-template-columns: repeat(2, 1fr);
-}
-}
-@media (max-width: 768px) {
-header {
-flex-direction: column;
-gap: 15px;
-}
-nav ul {
-flex-wrap: wrap;
-justify-content: center;
-}
-.banner h1 {
-font-size: 2.8rem;
-}
-.card {
-width: 100%;
-}
-}
-@media (max-width: 650px) {
-.pagina-looks .sobre {
-padding: 50px 20px 35px;
-}
-.pagina-looks .sobre h2 {
-font-size: 2.6rem;
-}
-.pagina-looks .categoria {
-padding: 0 18px;
-margin-bottom: 65px;
-}
-.pagina-looks .titulo-categoria h2 {
-font-size: 2.4rem;
-}
-.pagina-looks .looks-galeria,
-.vitrine-grid,
-.cartoes-reflexao,
-.dicas {
-grid-template-columns: 1fr;
-gap: 25px;
-}
-.pagina-looks .look img {
-height: 380px;
-}
-.footer {
-padding: 22px 15px 12px;
-}
-.footer-logo {
-font-size: 1.5rem;
-}
-.devs {
-font-size: 0.72rem;
-}
-.footer-escola {
-font-size: 0.7rem;
-}
-.footer-bottom p {
-font-size: 0.65rem;
-}
-}
+
+      
+
