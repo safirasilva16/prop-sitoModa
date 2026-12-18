@@ -311,6 +311,27 @@ nav a:hover{
     margin: 20px auto 25px;
 }
 
+/* FORÇA CENTRALIZAÇÃO E ALINHAMENTO DOS BOTÕES NA CURADORIA */
+.destaques .card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    padding-bottom: 25px !important;
+}
+
+.destaques .card p {
+    flex-grow: 1 !important;
+    padding: 0 20px !important;
+}
+
+.destaques .card .card-botao {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 20px auto 0 !important;
+}
+
 .footer {
     background: #f4dce4;
     text-align: center;
