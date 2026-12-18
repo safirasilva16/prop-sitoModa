@@ -1425,4 +1425,27 @@ footer.footer {
     transform: translateX(-4px);
 }
     
+/* Garante que qualquer botão com .card-botao fique centralizado e sem sublinhado */
+a.card-botao,
+a.card-botao:visited {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 12px 30px !important;
+    border: 1.5px solid #c79ab2 !important;
+    border-radius: 25px !important;
+    background-color: transparent !important;
+    color: #8a6072 !important;
+    text-decoration: none !important;
+    font-family: 'Poppins', sans-serif !important;
+    font-size: 0.9rem !important;
+    font-weight: 500 !important;
+    transition: all 0.3s ease !important;
+}
+
+a.card-botao:hover {
+    background-color: #c79ab2 !important;
+    color: #ffffff !important;
+    transform: translateY(-2px);
+}
 
