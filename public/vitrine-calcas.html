@@ -114,11 +114,46 @@
     }
   </style>
 </head>
+
+/* AMPLIAÇÃO DA LOGO */
+
+#imagemZoom {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    width: 100%;
+    height: 100%;
+    background: rgba(40, 25, 32, 0.75);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+#imagemZoom img {
+    width: auto;
+    height: auto;
+    max-width: 450px;
+    max-height: 75vh;
+    object-fit: contain;
+    border-radius: 15px;
+}
+
+#imagemZoom .fechar {
+    position: absolute;
+    top: 25px;
+    right: 35px;
+    font-size: 40px;
+    color: white;
+    cursor: pointer;
+}
+
+  
 <body>
 
   <header>
     <div class="logo">
-      <img src="../Moda.png" alt="Logo Moda com Propósito">
+      <img id="imagemAmpliada" src="../Moda.png" alt="Logo Moda com Propósito">
       <span>Moda com Propósito</span>
     </div>
     <nav>
@@ -301,5 +336,19 @@
     <p>© 2026 Moda com Propósito</p>
   </footer>
 
+
+<script>
+function abrirImagem(imagem) {
+    document.getElementById("imagemAmpliada").src = imagem.src;
+    document.getElementById("imagemZoom").style.display = "flex";
+}
+
+
+function fecharImagem() {
+    document.getElementById("imagemZoom").style.display = "none";
+}
+</script>
+
+  
 </body>
 </html>
